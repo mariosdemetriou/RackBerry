@@ -11,6 +11,10 @@ the only metal parts are the four bolts that hold it in the rack.
 - Holds four Raspberry Pi 4B boards with the original PoE HAT (not PoE+), ports facing the front
 - Flat label area above each Pi for 12 mm label tape
 
+**Designed for PoE.** Each Pi gets power and network through a single Ethernet cable at the front, using a PoE HAT
+and a PoE switch or injector. That's why the shelf has no openings or cable routing for USB power. HDMI and audio
+aren't reachable from the front either.
+
 ## Modular by design
 
 The shelf is built from separate ears, panels and Pi mounts that slide together. Only the mount is
