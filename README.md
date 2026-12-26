@@ -18,7 +18,7 @@ specific to a Pi model, so other models can be supported by adding a new mount.
 
 | Raspberry Pi | Mount |
 |---|---|
-| Pi 4B + original PoE HAT | Ready, printed and in use |
+| Pi 4B + original PoE HAT | `mount_pi4.stl`, printed and in use |
 | Pi 3B / 3B+ | Not made yet |
 | Pi 5 | Not made yet |
 
@@ -32,7 +32,7 @@ With four Pi 4B boards (green) and PoE HATs (blue) fitted:
 |---|---:|---|
 | `ear_l.stl` | 1 | Left rack ear |
 | `ear_r.stl` | 1 | Right rack ear |
-| `mount.stl` | 4 | Pi mount |
+| `mount_pi4.stl` | 4 | Mount for a Pi 4B with PoE HAT |
 | `filler.stl` | 3 | Raspberry panel between the mounts |
 | `bar_l.stl` | 1 | Rear bar, left half |
 | `bar_r.stl` | 1 | Rear bar, right half |
@@ -97,7 +97,7 @@ Let the plate cool fully before removing parts. PETG grips textured PEI hard whi
 Open `source/rack1u_pi4.scad` in OpenSCAD. It opens showing the finished shelf. Keep
 `helper_not-a-part.scad` beside it; that file only contains shared shapes and must not be printed.
 
-To export a part, set `part` to one of: `ear_l`, `ear_r`, `mount`, `filler`, `bar_l`, `bar_r`,
+To export a part, set `part` to one of: `ear_l`, `ear_r`, `mount_pi4`, `filler`, `bar_l`, `bar_r`,
 `lockpin`, `pin`, `washer`. Other names in the file are old experiments or fit checks.
 
 ## Licence

@@ -1,5 +1,5 @@
 // RackBerry: modular 1U rack shelf for Raspberry Pi. This file: Pi 4B + PoE HAT mounts. See ../README.md. CC BY-NC-SA 4.0.
-// Printable parts: ear_l ear_r mount filler bar_l bar_r lockpin pin washer. "all" shows the finished shelf.
+// Printable parts: ear_l ear_r mount_pi4 filler bar_l bar_r lockpin pin washer. "all" shows the finished shelf.
 use <helper_not-a-part.scad>
 fitted=true; // false: universal single opening (Pi 3B / 3B+ / 4B). true: Pi 4B only, one cut-out per port
 vents=false;  // vent row above the ports; off because the 12 mm label area now covers it
@@ -201,7 +201,7 @@ module washer(){ difference(){
 module washers(b=0){ for(x=[8.74,W-8.74]) for(z=[6.35,38.1]) translate([x,-0.01-b,z]) rotate([90,0,0]) washer(); }
 module boards(){ for(c=P){ translate([c-28,Y0+ms,fl+ringH+0.01]) cube([56,85,piT]); translate([c-28.25,Y0+ms+20,fl+ringH+piT+G]) cube([56.5,65,hatT]); } }
 if(part=="k") intersection(){ barL(); translate([kx,ky,kz]) barR(); }
-else if(part=="mount") translate([-(P[0]-9*p),0,0]) mountB(0);
+else if(part=="mount_pi4") translate([-(P[0]-9*p),0,0]) mountB(0);
 else if(part=="filler") translate([-(P[0]+9*p),0,0]) spacerS(0);
 else if(part=="lockpin") lockpin();
 else if(part=="washer") washer();
