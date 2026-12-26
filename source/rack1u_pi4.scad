@@ -1,5 +1,5 @@
-// RackBerry: modular 1U rack shelf for Raspberry Pi. This file: Pi 4B + PoE HAT mounts. See ../README.md. CC BY-NC-SA 4.0.
-// Printable parts: ear_l ear_r mount_pi4 filler bar_l bar_r lockpin pin washer. "all" shows the finished shelf.
+// RackBerry: modular 1U rack shelf for Raspberry Pi. This file: Pi 4B and Pi 3B+ mounts, and the shared shelf parts. See ../README.md. CC BY-NC-SA 4.0.
+// Printable parts: ear_l ear_r mount_pi4 mount_pi3 filler bar_l bar_r lockpin pin washer. "all" shows the finished shelf.
 use <helper_not-a-part.scad>
 fitted=true; // false: universal single opening (Pi 3B / 3B+ / 4B). true: Pi 4B only, one cut-out per port
 vents=false;  // vent row above the ports; off because the 12 mm label area now covers it
@@ -34,8 +34,10 @@ module window3(w){ slab(w,27,6.5,wT-6.5,1,-hd-1,tm+hd+2);
   hull(){ slab(w,27,6.5,wT-6.5,1,-0.3); slab(w,28.5,5,wT-3.5,2.5,-hd-0.01); } }
 // Pi 4B port cut-outs, x from the left board edge: [x0, x1, top]; 0.6-0.7 mm side, 0.8 below, 1.0 above
 FP=[[1.1,17.1,24.6],[19.1,35.2,24.6],[37.3,54.4,22.1]];
+// Pi 3B+ (official drawing): Ethernet left, then two USB stacks. Ports stick out 2.0 mm (Pi 4: 3.0), so the board sits 1 mm further forward
+FP3=[[1.8,18.7,22.1],[21,37,24.6],[39,55,24.6]]; yo3=-1;
 module slot(x0,x1,z0,z1,y,t){ translate([x0,y+t,z0]) rotate([90,0,0]) linear_extrude(t) rrect(x1-x0,z1-z0,0.8); }
-module fittedports(c,flip){ for(q=FP){ a=flip?56-q[1]:q[0]; b=flip?56-q[0]:q[1];
+module fittedports(c,flip,fp=FP){ for(q=fp){ a=flip?56-q[1]:q[0]; b=flip?56-q[0]:q[1];
   translate([c-28,0,0]){ slot(a,b,6.8,q[2],-hd-1,Y0+hd+1.2);
     hull(){ slot(a,b,6.8,q[2],-hd+0.45,0.01); slot(a-0.5,b+0.5,6.3,q[2]+0.5,-hd-0.01,0.01); } } } }
 module label3(w){ hull(){ slab(w,28,27.2,14.7,1.5,-hd+0.2); slab(w,27.1,28.1,12.9,1,-hd-0.7); } }   // flat area 54 x 12.9: takes 12 mm label tape
@@ -62,7 +64,7 @@ module lockpin_asm(){ translate([lkX,15.6,lkZ]) rotate([0,0,-90]) translate([0,0
 // rear ridge, 11 mm tall with two catches (first mounts: 7 mm, one catch; they still fit the deeper groove)
 rgH=11;
 module ridgeB(o=0){ offset(delta=o) polygon([[-1,lipH-0.5],[1,lipH-0.5],[1,lipH+2.5],[1.5,lipH+3.5],[1,lipH+4.5],[1,lipH+7],[1.5,lipH+8],[1,lipH+9],[1,lipH+rgH],[-1,lipH+rgH],[-1,lipH+9],[-1.5,lipH+8],[-1,lipH+7],[-1,lipH+4.5],[-1.5,lipH+3.5],[-1,lipH+2.5]]); }
-module piece(x0,x1,pis,bers,cb,tailR=false,sockL=false,sockR=false,isear=false,flip=false,stop=false,tailL=false,locks=[],hang=[]){
+module piece(x0,x1,pis,bers,cb,tailR=false,sockL=false,sockR=false,isear=false,flip=false,stop=false,tailL=false,locks=[],hang=[],fp=FP,yo=0){
   a=isear?trim:0; w=x1-x0;
   if(sockL) translate([x0,0,0]) sockribs();
   if(sockR) translate([x1,0,0]) mirror([1,0,0]) sockribs();
@@ -87,7 +89,7 @@ module piece(x0,x1,pis,bers,cb,tailR=false,sockL=false,sockR=false,isear=false,f
       if(stop) translate([W/2-1.25,D-barT,lipH]) cube([2.5,barT,10]);     // centre bar stop
       for(c=pis){
         label3(2*c);
-        for(sx=[-24.5,24.5]) for(sy=[23.5,81.5]) translate([c+sx,Y0+ms+sy,fl]) pad();
+        for(sx=[-24.5,24.5]) for(sy=[23.5,81.5]) translate([c+sx,Y0+ms+yo+sy,fl]) pad();
         for(s=[-1,1]) translate([c+s*33.5-1.1,tm,fl-0.01]) cube([2.2,D-lipT-tm,9]);
         fillet(c+28.8,7); fillet(c-35.8,7);
       }
@@ -98,10 +100,10 @@ module piece(x0,x1,pis,bers,cb,tailR=false,sockL=false,sockR=false,isear=false,f
     for(l=locks) translate([l[0],0,0]) mirror([l[1]<0?1:0,0,0]) lockhole();
     if(deco) cellsB(cb,isear?4*p+hd+f/2:-1,isear?999:W+1);
     for(c=pis){
-      if(fitted) fittedports(c,flip); else window3(2*c);
-      translate([c-28.35,Y0-0.4,rz]) cube([56.7,tm-Y0+1.4,(fitted?26:wT)-rz]);        // pocket for the board edge behind the frame
+      if(fitted) fittedports(c,flip,fp); else window3(2*c);
+      translate([c-28.35,Y0+yo-0.4,rz]) cube([56.7,tm-Y0-yo+1.4,(fitted?26:wT)-rz]);        // pocket for the board edge behind the frame
       if(vents) for(k=[-5.5:5.5]) hexcut(c+k*p,vZ,f,f,-hd-0.01,tm+1);
-      for(sx=[-24.5,24.5]) for(sy=[23.5,81.5]) translate([c+sx,Y0+ms+sy,0]){
+      for(sx=[-24.5,24.5]) for(sy=[23.5,81.5]) translate([c+sx,Y0+ms+yo+sy,0]){
         hull() for(e=[-ml/2,ml/2]) translate([0,e,-1]) cylinder(d=2.8,h=fl+ringH+2,$fn=32);
         hull() for(e=[-ml/2,ml/2]) translate([0,e,-1]) cylinder(d=4.8,h=3,$fn=32);                    // barb pocket: pin ends inside the floor
         hull() for(e=[-ml/2,ml/2]) translate([0,e,1.99]) cylinder(d1=4.8,d2=2.8,h=1.01,$fn=32); }
@@ -118,6 +120,7 @@ module single_lB(flip=false){ piece(S1,S2,[P[0]],[B[1]],[B[0],B[1]],tailR=true,s
 module mid_lB(){ piece(S2,S3,[P[1]],[B[2]],[B[1],B[2]],tailR=true,sockL=true,stop=true); }   // carries the centre raspberry
 module mid_rB(){ piece(S3,W-S2,[P[2]],[],[B[2],B[3]],sockL=true,sockR=true); }                // goes in last
 // generic layout: ear | mount | spacer | mount | spacer | mount | spacer | mount | ear. Mounts are identical (18p wide, Pi centred), spacers are identical (8p)
+module mount3B(i=0){ a=P[i]-9*p; b=P[i]+9*p; piece(a,b,[P[i]],[],[P[i]-13*p,P[i]+13*p],sockL=true,sockR=true,locks=[[a,1],[b,-1]],hang=[P[i]],fp=FP3,yo=yo3); }
 module mountB(i=0){ a=P[i]-9*p; b=P[i]+9*p; piece(a,b,[P[i]],[],[P[i]-13*p,P[i]+13*p],sockL=true,sockR=true,locks=[[a,1],[b,-1]],hang=[P[i]]); }
 module spacerS(i=0){ a=P[i]+9*p; b=a+8*p; piece(a,b,[],[B[i+1]],[B[i+1]],tailL=true,tailR=true,locks=[[a,-1],[b,1]],hang=[B[i+1]]); }
 module doubleB(){ mid_lB(); mid_rB(); }
@@ -153,6 +156,7 @@ module pi3(sd=true){ cube([56,85,piT]);
     translate([50,27,0]) cube([5.1,51,8.5]); }
   if(sd) translate([22,70,-1.6]) cube([12,18,1.5]); }
 module hatB(){ translate([-0.25,20,piT+G]) difference(){ cube([56.5,65,hatT]); for(x=[3.75,52.75]) for(y=[3.5,61.5]) translate([x,y,-1]) cylinder(d=2.7,h=4,$fn=32); } }
+module at3(c){ translate([0,yo3,0]) at(c) children(); }
 module at(c){ translate([c-28,Y0+ms,fl+ringH+0.01]) children(); }
 module shelf(){ ear_lB(); single_lB(); doubleB(); }
 module tilt(a,back=0){ at(P[0]) rotate([a,0,0]) translate([0,back,0]) pi4(true); }
@@ -202,6 +206,15 @@ module washers(b=0){ for(x=[8.74,W-8.74]) for(z=[6.35,38.1]) translate([x,-0.01-
 module boards(){ for(c=P){ translate([c-28,Y0+ms,fl+ringH+0.01]) cube([56,85,piT]); translate([c-28.25,Y0+ms+20,fl+ringH+piT+G]) cube([56.5,65,hatT]); } }
 if(part=="k") intersection(){ barL(); translate([kx,ky,kz]) barR(); }
 else if(part=="mount_pi4") translate([-(P[0]-9*p),0,0]) mountB(0);
+else if(part=="mount_pi3") translate([-(P[0]-9*p),0,0]) mount3B(0);
+else if(part=="p3_pi") intersection(){ mount3B(0); translate([kx,ky,kz]) at3(P[0]) pi3(); }
+else if(part=="p3_hat") intersection(){ mount3B(0); at3(P[0]) hatB(); }
+else if(part=="p3_joint") intersection(){ union(){ ear_lB(); spacerS(0); } mount3B(0); }
+else if(part=="p3_bar") intersection(){ mount3B(0); translate([0,0,0.02]) barL(); }
+else if(part=="p3_board_bar") intersection(){ union(){ barL(); } at3(P[0]){ pi3(); hatB(); } }
+else if(part=="p3_pins") intersection(){ union(){ mount3B(0); at3(P[0]) hatB(); } for(sx=[-24.5,24.5]) for(sy=[23.5,81.5]) translate([P[0]+sx,Y0+ms+yo3+sy,0.05]) pinB_asm(); }
+else if(part=="p3_in") intersection(){ mount3B(0); at3(P[0]) translate([0,back,0]) rotate([ang,0,0]) pi3(); }
+else if(part=="p4_in") intersection(){ mountB(0); at(P[0]) translate([0,back,0]) rotate([ang,0,0]) pi4(); }
 else if(part=="filler") translate([-(P[0]+9*p),0,0]) spacerS(0);
 else if(part=="lockpin") lockpin();
 else if(part=="washer") washer();

@@ -8,7 +8,7 @@ the only metal parts are the four bolts that hold it in the rack.
 ![The printed shelf](pictures/shelf.png)
 
 - Fits a 19" rack, 1U: 482.6 x 43.7 mm front, 106 mm deep
-- Holds four Raspberry Pi 4B boards with the original PoE HAT (not PoE+), ports facing the front
+- Holds four Raspberry Pis with the original PoE HAT (not PoE+), ports facing the front: Pi 4B or Pi 3B+
 - Flat label area above each Pi for 12 mm label tape
 
 **Designed for PoE.** Each Pi gets power and network through a single Ethernet cable at the front, using a PoE HAT
@@ -23,8 +23,12 @@ specific to a Pi model, so other models can be supported by adding a new mount.
 | Raspberry Pi | Mount |
 |---|---|
 | Pi 4B + original PoE HAT | `mount_pi4.stl`, printed and in use |
-| Pi 3B / 3B+ | Not made yet |
+| Pi 3B+ + original PoE HAT | `mount_pi3.stl`, printed and checked |
 | Pi 5 | Not made yet |
+
+The mounts are the same size and use the same joints, so Pi 4B and Pi 3B+ mounts can be mixed in one shelf.
+
+![Pi 3B+ mount, front and back](pictures/mount_pi3.png)
 
 With four Pi 4B boards (green) and PoE HATs (blue) fitted:
 
@@ -37,6 +41,7 @@ With four Pi 4B boards (green) and PoE HATs (blue) fitted:
 | `ear_l.stl` | 1 | Left rack ear |
 | `ear_r.stl` | 1 | Right rack ear |
 | `mount_pi4.stl` | 4 | Mount for a Pi 4B with PoE HAT |
+| `mount_pi3.stl` | up to 4 | Mount for a Pi 3B+ with PoE HAT |
 | `filler.stl` | 3 | Raspberry panel between the mounts |
 | `bar_l.stl` | 1 | Rear bar, left half |
 | `bar_r.stl` | 1 | Rear bar, right half |
@@ -44,6 +49,7 @@ With four Pi 4B boards (green) and PoE HATs (blue) fitted:
 | `pin.stl` | 16 | Holds the Pi and HAT, 4 per Pi |
 | `washer.stl` | 4 | Goes under the rack bolt heads, 1 per bolt (M6) |
 
+Use `mount_pi4.stl` or `mount_pi3.stl` for each slot; print four mounts in total, one per Pi.
 The small pins are worth printing with a spare or two. Print **both** bar halves; they are different parts.
 Each half is 245 mm long, so check that both show on the plate after slicing.
 
@@ -89,7 +95,7 @@ only been tested in PETG, so print one mount and one filler first to check the f
 Open `source/rack1u_pi4.scad` in OpenSCAD. It opens showing the finished shelf. Keep
 `helper_not-a-part.scad` beside it; that file only contains shared shapes and must not be printed.
 
-To export a part, set `part` to one of: `ear_l`, `ear_r`, `mount_pi4`, `filler`, `bar_l`, `bar_r`,
+To export a part, set `part` to one of: `ear_l`, `ear_r`, `mount_pi4`, `mount_pi3`, `filler`, `bar_l`, `bar_r`,
 `lockpin`, `pin`, `washer`. Other names in the file are old experiments or fit checks.
 
 ## Licence
