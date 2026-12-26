@@ -107,7 +107,6 @@ module piece(x0,x1,pis,bers,cb,tailR=false,sockL=false,sockR=false,isear=false,f
         hull() for(e=[-ml/2,ml/2]) translate([0,e,-1]) cylinder(d=2.8,h=fl+ringH+2,$fn=32);
         hull() for(e=[-ml/2,ml/2]) translate([0,e,-1]) cylinder(d=4.8,h=3,$fn=32);                    // barb pocket: pin ends inside the floor
         hull() for(e=[-ml/2,ml/2]) translate([0,e,1.99]) cylinder(d1=4.8,d2=2.8,h=1.01,$fn=32); }
-      translate([c-9,D-lipT-1,fl]) cube([18,lipT+2,5.5]);                  // microSD access through the rear lip
       for(i=[-1,0,1]) translate([c+i*14-4,40,-1]) linear_extrude(fl+2) rrect(8,35,3.9);
     }
     translate([x0-1,TB,H]) rotate([45,0,0]) translate([0,-1.4,-1.4]) cube([w+2,2.8,2.8]);
