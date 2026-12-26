@@ -43,19 +43,23 @@ With four Pi 4B boards (green) and PoE HATs (blue) fitted:
 The small pins are worth printing with a spare or two. Print **both** bar halves; they are different parts.
 Each half is 245 mm long, so check that both show on the plate after slicing.
 
-## Print settings
+## Choosing a filament for the heat
 
-| Setting | Value |
-|---|---|
-| Printer | Bambu Lab P2S, 0.4 mm nozzle |
-| Filament | PETG Basic, black |
-| Profile | 0.20 mm Standard |
-| Plate | Textured PEI |
-| Brim | **None** |
-| Supports | None |
-| Orientation | As the files open; do not rotate onto another face |
+A Raspberry Pi processor can reach 80-85 °C under heavy load. The board sits on pads, so the plastic doesn't touch the processor and stays cooler than that, but a closed rack can still get warm.
 
-Let the plate cool fully before removing parts. PETG grips textured PEI hard while warm.
+| Filament | Softens at about* | Recommendation |
+|---|---:|---|
+| PLA | 57 °C | **Not recommended**, it can slowly sag or warp |
+| PETG | 69 °C | Good for normal use with some airflow; used for the shelf in the photo |
+| ABS | 87 °C | Good for warm racks |
+| ASA | 100 °C | **Best choice for warm or poorly ventilated racks** |
+| PC | 117 °C | Most heat resistant, but harder to print; rarely needed |
+
+*Heat deflection temperature at 0.45 MPa, Bambu Lab figures. Other brands vary. Stay well below these
+temperatures, because parts under load start to bend there.
+
+ABS, ASA and PC need an enclosed printer and good ventilation, and they shrink more than PETG. The joints have
+only been tested in PETG, so print one mount and one filler first to check the fit.
 
 ## Assembly
 
@@ -75,22 +79,6 @@ Let the plate cool fully before removing parts. PETG grips textured PEI hard whi
    facing out. The washers are plastic, so tighten gently.
 
 ![Back](pictures/back.png)
-
-### Taking it apart
-
-- **Rear bar:** lift the whole bar off the ridge. Leave the halves joined; the tongues are thin and
-  can snap if the joint is pulled or twisted.
-- **Pi pins:** squeeze the split tip under the floor and push it back up.
-- **Shelf:** pull out the lock pins, then lift the mounts off the ears and fillers.
-
-## Good to know
-
-- There are no pins at the back. The bar holds it.
-- The front openings are shaped for the Pi 4B. A Pi 3 has its ports in a different order.
-- To make the rear bar joint tighter or looser, change `cy`, `cz`, `lg` (gaps) and `bh` (click bump) in
-  the source file.
-- The rack slots are 10 x 7 mm. The washers are 12 mm wide and 2 mm thick with a 6.4 mm hole; for M5
-  bolts set `wsB=5.4` in the source file. Keep them under 12.7 mm wide or they stick out past the ear.
 
 ## Changing the design
 
