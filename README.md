@@ -5,7 +5,7 @@
 Everything slides, clicks or pins together;
 the only metal parts are the four bolts that hold it in the rack.
 
-![Front](pictures/front.png)
+![The printed shelf](pictures/shelf.png)
 
 - Fits a 19" rack, 1U: 482.6 x 43.7 mm front, 106 mm deep
 - Holds four Raspberry Pi 4B boards with the original PoE HAT (not PoE+), ports facing the front
@@ -21,6 +21,10 @@ specific to a Pi model, so other models can be supported by adding a new mount.
 | Pi 4B + original PoE HAT | Ready, printed and in use |
 | Pi 3B / 3B+ | Not made yet |
 | Pi 5 | Not made yet |
+
+With four Pi 4B boards (green) and PoE HATs (blue) fitted:
+
+![Front view with the Pis fitted](pictures/front.png)
 
 ## What to print
 
